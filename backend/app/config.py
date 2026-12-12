@@ -38,13 +38,18 @@ class Settings(BaseSettings):
     model_artifact_path: str = str(BASE_DIR / "artifacts" / "scam_classifier.joblib")
     verification_provider: str = "mock"  # "mock" | "live"
 
-    cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://localhost:8080"
+    cors_origins: str = (
+        "https://scamshield-cmrit.vercel.app,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000,http://localhost:8080"
+    )
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        origins = [origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()]
+        if "https://scamshield-cmrit.vercel.app" not in origins:
+            origins.append("https://scamshield-cmrit.vercel.app")
+        return origins
 
 
 settings = Settings()
