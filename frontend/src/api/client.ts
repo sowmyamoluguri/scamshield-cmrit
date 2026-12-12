@@ -10,7 +10,10 @@ import type {
   User,
 } from '../types';
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '';
+const API_BASE =
+  typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')
+    ? ''
+    : import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'scamshield-token';
 
 export function getStoredToken(): string | null {
