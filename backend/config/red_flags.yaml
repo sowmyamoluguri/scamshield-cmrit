@@ -1,0 +1,155 @@
+version: 1
+scoring:
+  max_rule_score: 100
+  severity_weights:
+    critical: 35
+    high: 22
+    medium: 14
+    low: 7
+
+free_email_domains:
+  - gmail.com
+  - yahoo.com
+  - yahoo.co.in
+  - rediffmail.com
+  - outlook.com
+  - hotmail.com
+  - live.com
+  - proton.me
+  - protonmail.com
+  - icloud.com
+  - yandex.com
+
+shortener_domains:
+  - bit.ly
+  - tinyurl.com
+  - cutt.ly
+  - rb.gy
+  - t.co
+  - goo.gl
+  - is.gd
+  - shorturl.at
+
+rules:
+  - id: registration_or_deposit_fee
+    title: "Upfront Fee / Security Deposit Demand"
+    category: "financial_red_flag"
+    severity: "critical"
+    weight: 38
+    description: "Legitimate employers and internships in India never ask candidates to pay registration, training, laptop kit, ID card, or refundable security deposit fees."
+    patterns:
+      - '(?i)\b(?:registration|training|security|refundable|onboarding|verification|processing|documentation|kit|laptop|id\s*card|certificate|portal|joining)\s*(?:fee|fees|charge|charges|deposit|amount)\b'
+      - '(?i)\bpay\s*(?:rs\.?|inr|₹)?\s*\d[\d,]*(?:\s*/-)?\s*(?:to|for|via|before|immediately)?'
+      - '(?i)(?:₹|rs\.?|inr)\s*\d[\d,]*\s*(?:only|/-)?\s*(?:registration|deposit|training|refundable|fee|charges|security)'
+      - '(?i)\b(?:upi|gpay|google\s*pay|phonepe|paytm|qr\s*code|bank\s*transfer)\b.{0,50}\b(?:pay|send|transfer|deposit|fee|amount|confirm)\b'
+      - '(?i)\b(?:pay|send|transfer|deposit)\b.{0,50}\b(?:upi|gpay|google\s*pay|phonepe|paytm|qr\s*code)\b'
+
+  - id: whatsapp_telegram_only
+    title: "WhatsApp / Telegram-Only Recruitment"
+    category: "communication_channel"
+    severity: "high"
+    weight: 24
+    description: "Recruiters avoiding official email or ATS portals and forcing communication solely over WhatsApp or Telegram is a major scam indicator."
+    patterns:
+      - '(?i)\b(?:contact|message|dm|ping|revert|reply|send\s*(?:resume|cv|details))\s*(?:only\s*)?(?:on|via|through|at)\s*(?:whatsapp|telegram)\b'
+      - '(?i)\b(?:whatsapp|telegram)\s*(?:only|number|hr|group|channel)\b'
+      - '(?i)(?:wa\.me/|chat\.whatsapp\.com/|t\.me/|telegram\.me/)\S+'
+      - '(?i)\bjoin\s*(?:our\s*)?(?:telegram|whatsapp)\s*(?:channel|group)\s*(?:for|to)\s*(?:joining|offer|tasks|daily)\b'
+
+  - id: free_email_in_text
+    title: "Personal / Free Email Used as Official HR"
+    category: "identity_mismatch"
+    severity: "high"
+    weight: 22
+    description: "Claims of official hiring paired with free webmail addresses (Gmail, Yahoo, Rediffmail, Outlook) indicate impersonation or unverified recruiters."
+    patterns:
+      - '(?i)[a-z0-9._%+-]+@(?:gmail|yahoo|yahoo\.co\.in|rediffmail|outlook|hotmail|protonmail|proton\.me)\.(?:com|in|me)\b'
+
+  - id: unrealistic_salary
+    title: "Unrealistic Salary / Easy-Money Claims"
+    category: "compensation_anomaly"
+    severity: "high"
+    weight: 25
+    description: "Extremely high pay for minimal hours, zero-experience part-time work, or simple tasks like typing/data entry is a classic bait tactic."
+    patterns:
+      - '(?i)\b(?:earn|salary|stipend|income|make)\s*(?:up\s*to\s*)?(?:₹|rs\.?|inr)?\s*(?:[3-9]\d{4,}|1\d{5,})\s*(?:/-\s*)?(?:per\s*month|monthly|p\.?m\.?)\b.{0,50}\b(?:part\s*time|work\s*from\s*(?:home|mobile)|fresher|no\s*experience|data\s*entry|typing)\b'
+      - '(?i)\b(?:part\s*time|work\s*from\s*(?:home|mobile)|data\s*entry|typing|copy\s*paste)\b.{0,50}\b(?:₹|rs\.?|inr)?\s*(?:[3-9]\d{4,}|1\d{5,})\b'
+      - '(?i)\b(?:earn|make)\s*(?:₹|rs\.?|inr)?\s*(?:[1-9]\d{3,})\s*(?:daily|per\s*day|weekly|per\s*week|hourly|per\s*hour)\b'
+      - '(?i)\b(?:100%\s*guaranteed\s*(?:job|placement|income)|unlimited\s*earning|earn\s*lakhs\s*from\s*home)\b'
+
+  - id: no_interview_instant_offer
+    title: "No Interview / Instant Selection"
+    category: "process_anomaly"
+    severity: "high"
+    weight: 24
+    description: "Receiving an offer letter or direct joining confirmation without any technical or HR interview is highly abnormal."
+    patterns:
+      - '(?i)\b(?:no\s*interview|without\s*(?:any\s*)?interview|direct\s*(?:joining|selection|offer)|instant\s*(?:offer|selection|joining))\b'
+      - '(?i)\b(?:congratulations.{0,40}(?:shortlisted|selected)\s*(?:directly|automatically|without\s*interview))\b'
+      - '(?i)\bspot\s*offer\s*letter\b'
+
+  - id: urgency_pressure
+    title: "Artificial Urgency / Countdown Pressure"
+    category: "social_engineering"
+    severity: "medium"
+    weight: 16
+    description: "Scammers pressure students with tight deadlines (2 hours, tonight, limited slots) so victims pay before verifying."
+    patterns:
+      - '(?i)\b(?:pay|confirm|register|submit|accept).{0,50}\b(?:within|before|in)\s*(?:\d+\s*(?:hour|hours|hrs|minute|minutes|mins)|today|tonight|24\s*hours)\b'
+      - '(?i)\bwithin\s*(?:[1-9]|1\d|24)\s*(?:hour|hours|hrs|minutes|mins)\b'
+      - '(?i)\b(?:offer\s*(?:expires|valid\s*only)|last\s*(?:chance|date\s*today)|limited\s*(?:seats|slots|vacancies)\s*left|urgent\s*joining\s*fee)\b'
+      - '(?i)\b(?:slot\s*will\s*be\s*cancelled|forfeit\s*your\s*offer|immediately\s*to\s*secure\s*your\s*seat)\b'
+
+  - id: vague_job_description
+    title: "Vague Job Scope / Task-Scam Buzzwords"
+    category: "content_quality"
+    severity: "medium"
+    weight: 15
+    description: "Ambiguous descriptions mentioning mobile-only tasks, form filling, copy-paste, ad clicking, or rating tasks often mask advance-fee or task scams."
+    patterns:
+      - '(?i)\b(?:copy[\s-]*paste\s*(?:job|work)|form\s*filling\s*(?:job|work)|sms\s*sending\s*job|ad\s*clicking|like\s*(?:and|&)\s*subscribe\s*(?:task|job)|rating\s*(?:task|product)\s*job)\b'
+      - '(?i)\b(?:work\s*from\s*(?:your\s*)?(?:mobile|smartphone|phone)\s*(?:only|1-2\s*hours)|just\s*1\s*to\s*2\s*hours\s*(?:a\s*day|daily))\b'
+      - '(?i)\b(?:no\s*skills?\s*required.{0,30}high\s*(?:salary|pay|stipend))\b'
+
+  - id: sensitive_kyc_harvesting
+    title: "Premature Sensitive Document / Bank Harvesting"
+    category: "data_privacy"
+    severity: "high"
+    weight: 22
+    description: "Asking for Aadhaar, PAN, bank account, or OTP via informal chats or unverified forms before a verified offer."
+    patterns:
+      - '(?i)\b(?:send|share|upload|submit)\s*(?:your\s*)?(?:aadhaar|aadhar|pan\s*card|bank\s*(?:details|account|passbook)|otp|cvv)\b.{0,40}\b(?:whatsapp|telegram|google\s*form|form|email|now|immediately)\b'
+      - '(?i)\b(?:kyc\s*verification\s*fee|aadhaar\s*verification\s*charge)\b'
+
+  - id: suspicious_links
+    title: "Shortened URL or Informal Form Link"
+    category: "link_safety"
+    severity: "medium"
+    weight: 12
+    description: "Legitimate companies rarely conduct official onboarding solely through shortened links or anonymous forms."
+    patterns:
+      - '(?i)https?://(?:bit\.ly|tinyurl\.com|cutt\.ly|rb\.gy|shorturl\.at)/\S+'
+      - '(?i)https?://(?:forms\.gle|docs\.google\.com/forms)/\S+'
+
+spelling_heuristic:
+  enabled: true
+  weight: 14
+  severity: "medium"
+  title: "Unprofessional Formatting / Spelling Anomalies"
+  description: "Offer letters or messages with misspelled HR terms, excessive ALL CAPS, or repeated exclamation marks often indicate forged templates."
+  misspellings:
+    - "congradulations"
+    - "congratualtions"
+    - "recrutment"
+    - "recuitment"
+    - "offfer"
+    - "salery"
+    - "benifits"
+    - "internsip"
+    - "apointment"
+    - "varification"
+    - "securty"
+    - "diposit"
+    - "immidiately"
+    - "kindly do the needful"
+    - "guaranted"

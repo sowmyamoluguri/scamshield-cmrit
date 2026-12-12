@@ -1,0 +1,12 @@
+{
+  "collegeName": "CMR Institute of Technology",
+  "collegeShortName": "CMRIT",
+  "placementCellName": "CMRIT Training & Placement Cell",
+  "allowedEmailDomain": "cmrit.ac.in",
+  "logoUrl": "/cmrit-logo.svg",
+  "colors": {
+    "primary": "#1d4ed8",
+    "primaryHover": "#1e40af",
+    "accent": "#d97706"
+  }
+}
